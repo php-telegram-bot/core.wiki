@@ -1,4 +1,4 @@
-# Use with Lavavel
+# Install on Lavavel
 First [install Laravel](https://laravel.com/docs/) environment.  
 Add to your *comporser.json* under require section: `"longman/telegram-bot": "*"`
 ```
