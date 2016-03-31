@@ -16,7 +16,8 @@ code sample:
 
 alter getUpdateCLI.php
 below code:
-#while true; do ./getUpdatesCLI.php; done
+
+`#while true; do ./getUpdatesCLI.php; done`
 
 add:
 
@@ -24,7 +25,7 @@ add:
 `$micro = $seconds * 1000000;`
 
 at end of code below:
-}
+`}`
 add:
 
 `usleep($micro);`
