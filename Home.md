@@ -6,4 +6,4 @@ Pages:
 - [Create your own commands](https://github.com/akalongman/php-telegram-bot/wiki/Create-your-own-commands)
 - [Install on Laravel](https://github.com/akalongman/php-telegram-bot/wiki/Install-on-Laravel)
 - [Self signed Certificate](https://github.com/akalongman/php-telegram-bot/wiki/Self-Signed-Certificate)
-
+- [How to launch getUpdatesCLI.php script in background](https://github.com/akalongman/php-telegram-bot/wiki/Нow-to-launch-getUpdatesCLI.php-script-in-background-(getUpdate-installation)%3F)
