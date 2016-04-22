@@ -33,7 +33,6 @@ First of all define namespace and `use` dependencies for Command class in `TestC
 namespace Longman\TelegramBot\Commands;
 
 use Longman\TelegramBot\Request;
-use Longman\TelegramBot\Command;
 use Longman\TelegramBot\Entities\Update;
 
 </pre>
