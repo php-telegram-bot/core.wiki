@@ -46,8 +46,8 @@ try {
 
 If the request succeed a message like: `Webhook was set!` will be shown.
 
-### Let's Encript
-If you don't want to create your own certificate you can exploit `Let's Encript`.
+### Let's Encrypt
+If you don't want to create your own certificate you can exploit [Let's Encrypt](https://letsencrypt.org).
 Let’s Encrypt is a free Certificate Authority, automated and open.  
 Here's a useful [link](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04).
 
