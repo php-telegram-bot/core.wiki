@@ -1,41 +1,44 @@
 #Self-signed certificate tips
-Self signed certificate allow you handle Telegram webhook updates without a thirdly part certification authority.  
-As explained in the [Telegram official documentation](https://core.telegram.org/bots/self-signed) you have to generate your certificate with the following command:
+A self-signed certificate allows you to handle Telegram webhook updates without a third party certification authority.
+As explained in the [Official Telegram documentation](https://core.telegram.org/bots/self-signed) you can generate your certificate with the following command:
 
 ```
 openssl req -newkey rsa:2048 -sha256 -nodes -keyout YOURPRIVATE.key -x509 -days 365 -out YOURPUBLIC.pem -subj "/C=US/ST=New York/L=Brooklyn/O=Example Brooklyn Company/CN=YOURDOMAIN.EXAMPLE"
 ```
 
 Please notice that you **must** provide the address of you domain in the `CN` field.  
-If you don't have a domain you **must** provide the ip address of your server.
+If you don't have a domain you **must** provide the IP address of your server.
 
 ## Server side
-After the generation of the certificate you have to set up properly your server in order to handle `https` connection.  
-Here's some useful guide:    
+After the generation of the certificate you have to configure your server to handle the `https` connection properly.
+Here are some useful guides:
 - [Apache](http://www.akadia.com/services/ssh_test_certificate.html)
-- [Nginx] (https://www.digitalocean.com/community/tutorials/how-to-create-an-ssl-certificate-on-nginx-for-ubuntu-14-04)
+- [Nginx](https://www.digitalocean.com/community/tutorials/how-to-create-an-ssl-certificate-on-nginx-for-ubuntu-14-04)
 
 ## Set the Webhook
-Now you can set your webhook, edit the [hook.php](https://github.com/akalongman/php-telegram-bot/blob/master/examples/set.php) file and fill all the missing field: 
-- `api_key`
-- `bot_name`
-- `https:\\webhook_link` 
-- `path_the_certicate/YOURPUBLIC.pem`
+Now you can set your webhook by editing the [`set.php`](https://github.com/akalongman/php-telegram-bot/blob/master/examples/set.php) file and filling in all the missing fields:
+- `API_KEY`
+- `BOT_NAME`
+- `$hook_url` 
+- `$cert_pem`
 
+Here's an example:
 ```php
 <?php
 // Load composer
 require __DIR__ . '/vendor/autoload.php';
 
-$API_KEY = 'your_bot_api_key';
+$API_KEY  = 'your_bot_api_key';
 $BOT_NAME = 'namebot';
-$hook_url = 'https://yourdomain/path/to/hook.php';
+$hook_url = 'https://yourdomain.example/path/to/hook.php';
+$cert_pem = 'path/to/YOURPUBLIC.pem';
+
 try {
     // Create Telegram API object
     $telegram = new Longman\TelegramBot\Telegram($API_KEY, $BOT_NAME);
 
     // Set webhook
-    $result = $telegram->setWebHook($hook_url,'path_to_the_certificate/YOURPUBLIC.pem');
+    $result = $telegram->setWebHook($hook_url, $cert_pem);
     if ($result->isOk()) {
         echo $result->getDescription();
     }
@@ -44,15 +47,15 @@ try {
 }
 ```
 
-If the request succeed a message like: `Webhook was set!` will be shown.
+Point your browser to the `set.php` file. If the request succeeded, the message `Webhook was set` is displayed.
 
 ### Let's Encrypt
-If you don't want to create your own certificate you can exploit [Let's Encrypt](https://letsencrypt.org).
+If you don't want to create your own certificate you can use [Let's Encrypt](https://letsencrypt.org).
 Let’s Encrypt is a free Certificate Authority, automated and open.  
-Here's a useful [link](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04).
+Here's a useful [link](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04) explaining how to set up a certificate.
 
-### Still having problems
-- Check properly the address of your certificate, open it with your browser and check that ssl works.
-- Test your ssl with https://www.ssllabs.com/ssltest/analyze.html, and tune your server ssl cipher in order to get the best rating as you can.
-- Enable your server request log in order to understand if Telegram is reaching it.
-- Take a look at this [issue](https://github.com/akalongman/php-telegram-bot/issues/72)
+### Still having problems?
+- Check the CN address of your certificate. Open the `hook.php` file in your browser and check that SSL works.
+- [Test your SSL](https://www.ssllabs.com/ssltest/analyze.html), and tune your server SSL cipher in order to get the best rating possible. You can find great help [here](https://mozilla.github.io/server-side-tls/ssl-config-generator/) and [here](https://cipherli.st/).
+- Enable your server request log in order to check if Telegram is reaching it.
+- Take a look at this [issue](https://github.com/akalongman/php-telegram-bot/issues/72).
