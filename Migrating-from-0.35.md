@@ -6,7 +6,7 @@ As of 0.36, the entities namespaces have changed and might need to be adjusted i
 - All `InputMessageContent` classes are now in the namespace `Longman\TelegramBot\Entities\InputMessageContent\*`
 - Keyboard
 
-`KeyboardMarkup` and `InlineKeyboardMarkup` are now called `Keyboard` and `InlineKeyboard`
+`KeyboardMarkup`, `ReplyKeyboardMarkup` and `InlineKeyboardMarkup` are now called `Keyboard`, `Keyboard` and `InlineKeyboard` respectively.
 
 There are new helper classes and methods to make keyboard usage easier:
 `KeyboardButton` and `InlineKeyboardButton`
