@@ -11,4 +11,6 @@ As of 0.36, the entities namespaces have changed and might need to be adjusted i
 There are new helper classes and methods to make keyboard usage easier:
 `KeyboardButton` and `InlineKeyboardButton`
 
+`ForceReply` and `ReplyKeyboardHide` have been replaced by the static `Keyboard` methods `Keyboard::forceReply()` and `Keyboard::hide()`.
+
 Best check the examples and existing commands to see proper usage.
