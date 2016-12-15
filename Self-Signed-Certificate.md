@@ -53,6 +53,7 @@ Point your browser to the `set.php` file. If the request succeeded, the message 
 If you don't want to create your own certificate you can use [Let's Encrypt](https://letsencrypt.org).
 Let’s Encrypt is a free Certificate Authority, automated and open.  
 Here's a useful [link](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04) explaining how to set up a certificate.
+Also, take a look at the [acme.sh](https://acme.sh/) project for a super easy Let's Encrypt client.
 
 ### Still having problems?
 - Check the CN address of your certificate. Open the `hook.php` file in your browser and check that SSL works.
