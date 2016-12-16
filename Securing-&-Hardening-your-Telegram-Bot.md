@@ -81,6 +81,7 @@ note: This is actually the range `149.154.167.192-149.154.167.255`, but it's eas
     Allow from 149.154.167.192/26
 </Directory>
 ```
+[read more](https://httpd.apache.org/docs/current/howto/access.html)
 
 ### Server-side using Nginx
 note: This is actually the range `149.154.167.192-149.154.167.255`, but it's easier to write than listing each IP.
@@ -90,6 +91,7 @@ location /mybot {
     deny all;
 }
 ```
+[read more](http://etapien.com/guides/nginx-allow-access-certain-ips/)
 
 ### Server-side [using a Firewall](https://core.telegram.org/bots/webhooks#how-do-i-check-for-open-ports-or-limit-access-to-my-bot)
 
