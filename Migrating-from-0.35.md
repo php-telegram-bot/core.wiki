@@ -14,3 +14,5 @@ There are new helper classes and methods to make keyboard usage easier:
 `ForceReply` and `ReplyKeyboardHide` have been replaced by the static `Keyboard` methods `Keyboard::forceReply()` and `Keyboard::hide()`.
 
 Best check the examples and existing commands to see proper usage.
+
+Also, take a look at: https://github.com/akalongman/php-telegram-bot/wiki/New-Keyboard-structure-and-how-to-pass-dynamic-arguments
