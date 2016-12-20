@@ -6,24 +6,27 @@ So I decide to create a little wiki entry for this and hope someone will find th
 
 In the file [InlineKeyboardCommand.php](https://github.com/akalongman/php-telegram-bot/blob/master/examples/Commands/InlinekeyboardCommand.php) it is perfectly explained how to create a static and basic keyboard with multiple buttons in _one_ row:
 
-        
-    $inline_keyboard = new InlineKeyboard([
+```php
+$inline_keyboard = new InlineKeyboard([
+    ['text' => 'inline', 'switch_inline_query' => 'true'],
+    ['text' => 'callback', 'callback_data' => 'identifier'],
+    ['text' => 'open url', 'url' => 'https://github.com/akalongman/php-telegram-bot'],
+]);
+```
+
+Please note, that all buttons are wrapped together into _one_ array. This is passed as one argument into the constructor of InlineKeyboard. Now, if you want to have button 1 into a single row, you have to pass 2 arrays as arguments to InlineKeyboard:
+
+```php
+$inline_keyboard = new InlineKeyboard(
+    [
         ['text' => 'inline', 'switch_inline_query' => 'true'],
+    ],
+    [
         ['text' => 'callback', 'callback_data' => 'identifier'],
         ['text' => 'open url', 'url' => 'https://github.com/akalongman/php-telegram-bot'],
-    ]);
-
-Please note, that all buttons are wrapped together into _one_ array. This is passed as one argument into the constructor of InlineKeyboard. Now, if you want to have button 1 into a single row, you have to pass 2 arrays passed as arguments to InlineKeyboard:
-
-    $inline_keyboard = new InlineKeyboard(
-        [
-            ['text' => 'inline', 'switch_inline_query' => 'true']
-        ],
-        [
-            ['text' => 'callback', 'callback_data' => 'identifier'],
-            ['text' => 'open url', 'url' => 'https://github.com/akalongman/php-telegram-bot'],
-        ]
-    );
+    ]
+);
+```
 
 But, this is a very static definition of a keyboard, right?
 
@@ -36,18 +39,23 @@ So, here we are: How do you pass a dynamic created keyboard to the class? I don'
 
 You build your array of keyboard rows:
 
-    foreach($categories as $category) {
-        $rows[] = [
-            ['text' => $category["name"], 'callback_data' => $category["command"]]
-        ];
-    }
+```php
+$rows = [];
+foreach($categories as $category) {
+    $rows[] = [
+        ['text' => $category["name"], 'callback_data' => $category["command"]]
+    ];
+}
+```
 
 And then you initiate the InlineKeyboard class like this:
 
-    $inline_keyboard = New InlineKeyboard(...$rows);
+```php
+$inline_keyboard = New InlineKeyboard(...$rows);
+```
 
 **And you're done!**
 
-The tree dots before $rows is important - and only available in PHP 5.6 or higher. It's called 'splat operator' and passes all items of an array as separate arguments to the constructor of the class.
+The tree dots before `$rows` is important - and only available in PHP 5.6 or higher. It's called '[splat operator](https://wiki.php.net/rfc/argument_unpacking)' and passes all items of an array as separate arguments to the constructor of the class.
 
 Saved my ass - and hope it'll help you too!
