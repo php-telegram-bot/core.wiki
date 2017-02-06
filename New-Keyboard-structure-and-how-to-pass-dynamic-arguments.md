@@ -59,3 +59,10 @@ $inline_keyboard = New InlineKeyboard(...$rows);
 The tree dots before `$rows` is important - and only available in PHP 5.6 or higher. It's called '[splat operator](https://wiki.php.net/rfc/argument_unpacking)' and passes all items of an array as separate arguments to the constructor of the class.
 
 Saved my ass - and hope it'll help you too!
+
+**P.S. For PHP version before 5.6**
+
+```php
+$class = new ReflectionClass("InlineKeyboard");
+$inline_keyboard = $class->newInstanceArgs($rows);
+```
