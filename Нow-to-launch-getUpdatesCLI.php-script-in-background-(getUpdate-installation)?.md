@@ -1,36 +1,30 @@
-method by @larknart
+method by @larknart for Ubuntu
 
-create a daemon configuration script under /etc/init ( NOT /etc/init.d ):-
+- Create a daemon configuration script under `/etc/init` (NOT `/etc/init.d`):
 
-nano /etc/init/mybot.conf
+`$ nano /etc/init/mybot.conf`
+
 code sample:
 
-`description "MyBot Daemon"`
-`author "larknart"`
+```
+description "MyBot Daemon"
+author "larknart"
 
-`start on startup`
-`stop on shutdown`
-`respawn`
+start on startup
+stop on shutdown
+respawn
 
-`exec /usr/share/getUpdateCLI.php`
+exec /usr/share/getUpdateCLI.php
+```
 
-alter getUpdateCLI.php
-below code:
+- Alter `getUpdateCLI.php`, adding the following at the very bottom:
 
-`#while true; do ./getUpdatesCLI.php; done`
+```php
+sleep(5); // Sleep for 5 seconds.
+```
 
-add:
+- Create a symbolic link to `/usr/share/`:
 
-`$seconds = 5;`
-`$micro = $seconds * 1000000;`
+`$ ln -s /var/www/html/bot/getUpdateCLI.php /usr/share`
 
-at end of code below:
-`}`
-add:
-
-`usleep($micro);`
-
-create symbolic link to /usr/share/
-ln -s /var/www/html/bot/getUpdateCLI.php /usr/share
-
-after finish all those steps...now you can use " stop mybot | start mybot | status mybot " in terminal then you'll automatically get update.
+- You can now use `start mybot | stop mybot | status mybot` in terminal then you'll automatically get update.
