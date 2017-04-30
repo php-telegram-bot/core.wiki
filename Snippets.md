@@ -42,7 +42,7 @@ Don't forget put your user id inside.
      *
      * @param mixed $data
      *
-     * @return bool | ServerResponse
+     * @return ServerResponse
      */
     static function dump($data) {
     
