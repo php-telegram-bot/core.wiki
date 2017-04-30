@@ -57,6 +57,6 @@ Don't forget put your user id inside.
        
       $result = Request::sendMessage($message);
     
-      return $result->isOk() ? $result : self::notify('Var not dumped: '.$result->printError());
+      return $result->isOk() ? $result : self::dump('Var not dumped: '.$result->printError());
       
     }
