@@ -3,7 +3,7 @@
 Feel free to add your own ;)
 
 ## Helpers class (for dummies)
-Sometimes we need some helping functions (like a dumper below) accessible in any command. Create your own Helpers class to keep your custom together and easy accessible.
+Sometimes we need some helping functions (like a [dumper](https://github.com/php-telegram-bot/core/wiki/Snippets#dumper) below) accessible in any command. Create your own Helpers class to keep your custom together and easy accessible.
 
 ### Step 1.
 Create `Helpers.php` in your custom `Commands` directory. Put this code inside:
