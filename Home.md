@@ -1,4 +1,4 @@
-#Any contributions to the documentation are welcome! 
+# Any contributions to the documentation are welcome! 
 
 Get in touch with the PHP Telegram Bot community by joining the PHP Telegram Bot Support group on Telegram.
 
