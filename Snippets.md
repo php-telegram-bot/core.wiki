@@ -26,7 +26,7 @@ Now you ready to use your Helpers class. Open any command file and add new `use`
 
     use Longman\TelegramBot\Helpers;
 
-Hooray! Now you can call you custom commands stored in Helpers class in any command.
+Hooray! Now you can call you custom functions stored in Helpers class in any command.
 
 # Useful functions snippets
 Add them to your Helpers class and use when needed.
