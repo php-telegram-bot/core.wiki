@@ -69,7 +69,7 @@ $results = Request::sendToActiveChats(
 );
 ```
 
-### Up/Download directories
+### Up-/Download directories
 The upload and download directories are not set any more by default and must be set manually in the hook file.
 ```php
 $telegram->setUploadPath('/path/to/uploads');
