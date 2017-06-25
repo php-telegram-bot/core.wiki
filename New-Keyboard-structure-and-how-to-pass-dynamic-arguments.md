@@ -4,7 +4,7 @@ So I decide to create a little wiki entry for this and hope someone will find th
 
 ## Static definition of keyboards
 
-In the file [InlineKeyboardCommand.php](https://github.com/akalongman/php-telegram-bot/blob/master/examples/Commands/InlinekeyboardCommand.php) it is perfectly explained how to create a static and basic keyboard with multiple buttons in _one_ row:
+In the file [InlineKeyboardCommand.php](https://github.com/php-telegram-bot/example-bot/blob/master/Commands/InlinekeyboardCommand.php) it is perfectly explained how to create a static and basic keyboard with multiple buttons in _one_ row:
 
 ```php
 $inline_keyboard = new InlineKeyboard([
