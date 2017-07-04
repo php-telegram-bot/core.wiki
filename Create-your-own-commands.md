@@ -1,24 +1,38 @@
 ***
-You have to install or update composer, set your webhook and check if preset commands work correctly before trying to create custom commands.
+Before creating your custom commands, you have to install the PHP Telegram Bot library.
+Head over to the example-bot repository for [basic installation instructions][1].
 ***
-
-* Just copy [`examples/hook.php`](https://github.com/akalongman/php-telegram-bot/blob/master/examples/hook.php) and paste it to your hook address.
 
 ### Step One
 
-Create a folder where your custom commands will be living (e.g. `Commands` in the current directory).
-Then add your custom commands path to the list of command locations in your [`hook.php`](https://github.com/akalongman/php-telegram-bot/blob/master/examples/hook.php):
+Create a folder where your custom commands will be living (e.g. `Commands` in the current (root) directory).
+Then add your custom commands path to the list of command locations in your [`hook.php`][2] or [`manager.php`][3] (depending on which method you are using):
 ```php
-$commands_path = __DIR__ . '/Commands/';
+// hook.php
 ...
-$telegram->addCommandsPath($commands_path);
+// Define all paths for your custom commands in this array (leave as empty array if not used)
+$commands_paths = [
+    __DIR__ . '/Commands',
+];
+...
+
+// manager.php
+...
+'commands' => [
+    // Define all paths for your custom commands
+    'paths'   => [
+        __DIR__ . '/Commands',
+    ],
+],
+...
 ```
 
 ### Step Two
 
 Assume that we want to create a test command with usage `/test`.
 
-Create a new `.php` file named `TestCommand.php` in your custom commands folder (that we added in Step One)
+Create a new `.php` file named `TestCommand.php` in your custom commands folder (that we added in Step One):
+`./Commands/TestCommand.php`
 
 **NOTE:** The first letter of the filename and the word "Command" must be in uppercase. All other letters are lower case (e.g. `TestCommand.php`, `TestwithmultiplewordsCommand.php`)
 
@@ -47,7 +61,7 @@ class TestCommand extends UserCommand
 
 ### Step Five
 
-Define properties:
+Define required properties:
 ```php
     protected $name = 'test';                      // Your command's name
     protected $description = 'A command for test'; // Your command description
@@ -63,24 +77,25 @@ Every command must have a method called `execute`, which gets executed when your
 ```php
     public function execute()
     {
-        $message = $this->getMessage();           // Get Message object
+        $message = $this->getMessage();            // Get Message object
 
-        $chat_id = $message->getChat()->getId();  // Get the current Chat ID
+        $chat_id = $message->getChat()->getId();   // Get the current Chat ID
 
-        $data = [];                               // Set up the new message data
-        $data['chat_id'] = $chat_id;              // Set Chat ID to send the message to
-        $data['text'] = 'This is just a Test...'; // Set message to send
+        $data = [                                  // Set up the new message data
+            'chat_id' => $chat_id,                 // Set Chat ID to send the message to
+            'text'    => 'This is just a Test...', // Set message to send
+        ];
 
-        return Request::sendMessage($data);       // Send message!
+        return Request::sendMessage($data);        // Send message!
     }
 }
 ```
 
-Now system will automatically find your new command and when a user types `/test`, the bot will answer with `This is just a Test...`.
+Now the library will automatically find your new command and when a user types `/test`, the bot will answer with `This is just a Test...`.
 
 ### Conclusion
 
-So as you can see, creating a custom command is very easy. For more complex commands, be sure to check out the [`examples/Commands`](https://github.com/akalongman/php-telegram-bot/tree/master/examples/Commands) folder.
+So as you can see, creating a custom command is very easy. For more complex commands, be sure to check out the [example commands][4].
 
 Here is the full `TestCommand.php` for reference:
 ```php
@@ -100,15 +115,21 @@ class TestCommand extends UserCommand
 
     public function execute()
     {
-        $message = $this->getMessage();           // Get Message object
+        $message = $this->getMessage();            // Get Message object
 
-        $chat_id = $message->getChat()->getId();  // Get the current Chat ID
+        $chat_id = $message->getChat()->getId();   // Get the current Chat ID
 
-        $data = [];                               // Set up the new message data
-        $data['chat_id'] = $chat_id;              // Set Chat ID to send the message to
-        $data['text'] = 'This is just a Test...'; // Set message to send
+        $data = [                                  // Set up the new message data
+            'chat_id' => $chat_id,                 // Set Chat ID to send the message to
+            'text'    => 'This is just a Test...', // Set message to send
+        ];
 
-        return Request::sendMessage($data);       // Send message!
+        return Request::sendMessage($data);        // Send message!
     }
 }
 ```
+
+[1]: https://github.com/php-telegram-bot/example-bot/blob/master/README.md "Installation instructions"
+[2]: https://github.com/php-telegram-bot/example-bot/blob/52414275fbc5acfc1175ce4c8d44028c55598cc0/hook.php#L24 "Custom commands folders in hook.php"
+[3]: https://github.com/php-telegram-bot/example-bot/blob/52414275fbc5acfc1175ce4c8d44028c55598cc0/manager.php#L34 "Custom commands folders in manager.php"
+[4]: https://github.com/php-telegram-bot/example-bot/tree/master/Commands "Example commands"
