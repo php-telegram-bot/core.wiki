@@ -3,6 +3,53 @@ We try to keep breaking changes to a minimum, but also try to create the best so
 
 Here is a list of BC breaking changes in each version.
 
+## [0.46.0][0.46.0-changelog]
+
+### Request class refactor
+
+Some `Request::` methods that allow sending of files have been changed. As such, these methods no longer take an extra parameter that specifies the path to the file, but instead expect it to be part of the passed `$data` parameter.
+
+Methods in question: `sendPhoto`, `sendAudio`, `sendDocument`, `sendSticker`, `sendVideo`, `sendVoice`, `sendVideoNote`.
+
+*Before:*
+```php
+$data = [
+  'chat_id' => 123,
+];
+Request::sendPhoto($data, '/path/to/pic.jpg');
+```
+
+*Now:*
+```php
+// For remote file paths.
+$data = [
+  'chat_id' => 123,
+  'photo'   => 'https://example.com/path/to/pic.jpg',
+];
+Request::sendPhoto($data);
+```
+or
+```php
+// For local file paths.
+$data = [
+  'chat_id' => 123,
+  'photo'   => Request::encodeFile('/path/to/pic.jpg'),
+];
+Request::sendPhoto($data);
+```
+
+Request::setWebhook now without special handling!
+
+*Before:*
+```php
+Request::setWebhook($url, $data = []);
+```
+
+*Now:*
+```php
+Request::setWebhook($data);
+```
+
 ## [0.45.0][0.45.0-changelog]
 
 ### Remove deprecated methods
@@ -13,7 +60,7 @@ Entity::getBotName();
 Telegram::unsetWebhook();
 ```
 
-**After**:
+**Now**:
 ```php
 Telegram::getBotUsername();
 Entity::getBotUsername();
@@ -44,7 +91,7 @@ $results = Request::sendToActiveChats(
 );
 ```
 
-**After**: Parameters to limit selection now gets passed as an associative array.
+**Now**: Parameters to limit selection now gets passed as an associative array.
 ```php
 $results = DB::selectChats([
     'groups'      => true,
@@ -77,6 +124,7 @@ $telegram->setDownloadPath('/path/to/downloads');
 ```
 
 ## [0.44.0][0.44.0-changelog]
+
 ### [`$update->getUpdateContent()`](https://github.com/php-telegram-bot/core/blob/0.44.0/src/Entities/Update.php#L78)
 **Before**: Returned an array containing the update content.
 ```php
@@ -93,5 +141,6 @@ $cid = $m->getMessage()->getChat()->getId();
 $uid = $m->getFrom()->getId();
 ```
 
+[0.46.0-changelog]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0460---2017-07-15
 [0.45.0-changelog]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0450---2017-06-25
 [0.44.0-changelog]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0440---2017-04-25
