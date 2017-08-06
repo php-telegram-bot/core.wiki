@@ -3,6 +3,14 @@ We try to keep breaking changes to a minimum, but also try to create the best so
 
 Here is a list of BC breaking changes in each version.
 
+## [Unreleased][unreleased-changelog]
+
+### Private-only Admin Commands
+
+Admin commands get the `$private_only` parameter set by default, making them work only in private chats. ([#580][580])
+
+If you have any admin command(s) that should be accessible in a public chat, you must manually add `protected $private_only = false;` to your command(s).
+
 ## [0.46.0][0.46.0-changelog]
 
 ### Request class refactor
@@ -144,3 +152,5 @@ $uid = $m->getFrom()->getId();
 [0.46.0-changelog]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0460---2017-07-15
 [0.45.0-changelog]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0450---2017-06-25
 [0.44.0-changelog]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0440---2017-04-25
+[unreleased-changelog]: https://github.com/php-telegram-bot/core/blob/develop/CHANGELOG.md#unreleased
+[580]: https://github.com/php-telegram-bot/core/pull/580
