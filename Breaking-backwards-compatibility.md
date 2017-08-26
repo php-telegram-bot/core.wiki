@@ -3,17 +3,34 @@ We try to keep breaking changes to a minimum, but also try to create the best so
 
 Here is a list of BC breaking changes in each version.
 
-## [Unreleased][unreleased-changelog]
+## [Unreleased]
 
-## [0.47.0][0.47.0-changelog]
+## [0.48.0]
+
+### Correct printError
+
+`ServerResponse->printError` method now prints by default and returns by setting `$return` parameter, similar to `print_r` function.
+
+*Before:*
+```php
+$response->printError();     // returns error
+```
+
+*Now:*
+```php
+$response->printError();     // prints error, returns true
+$response->printError(true); // returns error
+```
+
+## [0.47.0]
 
 ### Private-only Admin Commands
 
-Admin commands get the `$private_only` parameter set by default, making them work only in private chats. ([#580][580])
+Admin commands get the `$private_only` parameter set by default, making them work only in private chats. ([#580])
 
 If you have any admin command(s) that should be accessible in a public chat, you must manually add `protected $private_only = false;` to your command(s).
 
-## [0.46.0][0.46.0-changelog]
+## [0.46.0]
 
 ### Request class refactor
 
@@ -60,7 +77,7 @@ Request::setWebhook($url, $data = []);
 Request::setWebhook($data);
 ```
 
-## [0.45.0][0.45.0-changelog]
+## [0.45.0]
 
 ### Remove deprecated methods
 **Before**:
@@ -133,7 +150,7 @@ $telegram->setUploadPath('/path/to/uploads');
 $telegram->setDownloadPath('/path/to/downloads');
 ```
 
-## [0.44.0][0.44.0-changelog]
+## [0.44.0]
 
 ### [`$update->getUpdateContent()`](https://github.com/php-telegram-bot/core/blob/0.44.0/src/Entities/Update.php#L78)
 **Before**: Returned an array containing the update content.
@@ -151,9 +168,10 @@ $cid = $m->getMessage()->getChat()->getId();
 $uid = $m->getFrom()->getId();
 ```
 
-[0.47.0-changelog]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0470---2017-08-06
-[0.46.0-changelog]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0460---2017-07-15
-[0.45.0-changelog]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0450---2017-06-25
-[0.44.0-changelog]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0440---2017-04-25
-[unreleased-changelog]: https://github.com/php-telegram-bot/core/blob/develop/CHANGELOG.md#unreleased
-[580]: https://github.com/php-telegram-bot/core/pull/580
+[Unreleased]: https://github.com/php-telegram-bot/core/blob/develop/CHANGELOG.md#unreleased
+[0.48.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0480---2017-08-26
+[0.47.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0470---2017-08-06
+[0.46.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0460---2017-07-15
+[0.45.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0450---2017-06-25
+[0.44.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0440---2017-04-25
+[#580]: https://github.com/php-telegram-bot/core/pull/580
