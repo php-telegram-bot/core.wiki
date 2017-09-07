@@ -14,6 +14,8 @@ Then add your custom commands path to the list of command locations in your [`ho
 $commands_paths = [
     __DIR__ . '/Commands',
 ];
+// Add this line inside the try{}
+$telegram->addCommandsPaths($commands_paths);
 ...
 
 // manager.php
