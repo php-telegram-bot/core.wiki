@@ -5,6 +5,22 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+### `Message::getCommand()` return value
+
+If message is not a command, `null` is returned instead of `false`.
+
+*Before:*
+```php
+// Text: "testing"
+$message->getCommand(); // returns false
+```
+
+*Now:*
+```php
+// Text: "testing"
+$message->getCommand(); // returns null
+```
+
 ## [0.48.0]
 
 ### Correct printError
