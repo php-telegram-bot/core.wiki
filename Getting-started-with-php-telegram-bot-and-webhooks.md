@@ -18,7 +18,7 @@ First download the repository with composer.
 In repository home page there is two code samples, one for set webhook url, and one for handling received updates from telegram. Create two files in your project root directory named setwebhook.php and handleUpdates.php, and insert that sample codes to this files.
 
 Next open handUpdates.php file and edit the codes like this:
-
+```php
 $telegram = new Longman\TelegramBot\Telegram($bot_api_key, $bot_username);
 
 //#1- Our commands paths
@@ -40,7 +40,7 @@ $mysql_credentials = [
 
 $telegram->enableMySql($mysql_credentials);
 //Then call handle and catch the errors and etc..
-
+```
 
 Now in your project directory navigate to vendor/longman/telegram-bot/src/commands/systemcommands, and copy StartCommand.php to your own commands directory.
 Now if a user sends /start to your bot, library calls execute() method in your own StartCommand, lets fill it with some useful data.
