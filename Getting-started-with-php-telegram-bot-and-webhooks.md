@@ -20,6 +20,7 @@ In repository home page there is two code samples, one for set webhook url, and 
 Next open handUpdates.php file and edit the codes like this:
 
 $telegram = new Longman\TelegramBot\Telegram($bot_api_key, $bot_username);
+
 //#1- Our commands paths
 $telegram->addCommandsPaths([
     __DIR__ . '/path/to/my/commands/directory/',
