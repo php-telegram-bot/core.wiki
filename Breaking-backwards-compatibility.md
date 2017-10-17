@@ -5,6 +5,8 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+## [0.50.0]
+
 ### `Message::getCommand()` return value
 
 If message is not a command, `null` is returned instead of `false`.
@@ -185,6 +187,7 @@ $uid = $m->getFrom()->getId();
 ```
 
 [Unreleased]: https://github.com/php-telegram-bot/core/blob/develop/CHANGELOG.md#unreleased
+[0.50.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0500---2017-10-17
 [0.48.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0480---2017-08-26
 [0.47.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0470---2017-08-06
 [0.46.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0460---2017-07-15
