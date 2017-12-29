@@ -6,7 +6,7 @@ NOTE: This page assumes usage of Linux's **cron**.
 
 #### Let's begin:
 
-- Copy **examples/cron.php** to a place of your choosing
+- Copy example **[cron.php](https://github.com/php-telegram-bot/example-bot/blob/master/cron.php)** to a place of your choosing
 - Make sure vendor path is correct
 - Set basic configuration - just like in other hook/getUpdates scripts (`API KEY, BOT USERNAME, MYSQL connection details...`)
 - Set any other options (`Download/Upload paths, command configs`) here as well (*Note: Botan.io integration is forced off!*)
