@@ -30,7 +30,11 @@ Now you're ready to use your `Helpers` class. Open any command file and add a ne
 use Longman\TelegramBot\Helpers;
 ```
 
-Hooray! Now you can call you custom functions stored in your `Helpers` class in any command.
+Hooray! Now you can call you custom functions stored in your `Helpers` class in any command like this:
+
+```php
+Helpers::yourFunction();
+```
 
 # Useful functions snippets
 Add them to your Helpers class and use when needed.
