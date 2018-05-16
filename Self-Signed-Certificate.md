@@ -38,7 +38,7 @@ try {
     $telegram = new Longman\TelegramBot\Telegram($API_KEY, $BOT_NAME);
 
     // Set webhook
-    $result = $telegram->setWebHook($hook_url, $cert_pem);
+    $result = $telegram->setWebHook($hook_url, array('certificate' => $cert_pem));
     if ($result->isOk()) {
         echo $result->getDescription();
     }
