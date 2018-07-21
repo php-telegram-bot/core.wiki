@@ -5,6 +5,14 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+## [0.54.0]
+
+### Rename constants
+
+The following constants have been renamed
+- `BASE_PATH` -> `TB_BASE_PATH`
+- `BASE_COMMANDS_PATH` -> `TB_BASE_COMMANDS_PATH`
+
 ## [0.50.0]
 
 ### `Message::getCommand()` return value
@@ -187,6 +195,7 @@ $uid = $m->getFrom()->getId();
 ```
 
 [Unreleased]: https://github.com/php-telegram-bot/core/blob/develop/CHANGELOG.md#unreleased
+[0.54.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0540---2018-07-21
 [0.50.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0500---2017-10-17
 [0.48.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0480---2017-08-26
 [0.47.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0470---2017-08-06
