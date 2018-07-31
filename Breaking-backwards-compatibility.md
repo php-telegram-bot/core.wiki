@@ -5,6 +5,20 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+### Move Animation out of Games namespace
+
+The `Animation` entity has moved directly into the `Entities` namespace.
+
+*Before:*
+```php
+namespace Longman\TelegramBot\Entities\Games;
+```
+
+*Now:*
+```php
+namespace Longman\TelegramBot\Entities;
+```
+
 ## [0.54.0]
 
 ### Rename constants
