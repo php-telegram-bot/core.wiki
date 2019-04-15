@@ -52,33 +52,40 @@ At the top of your `hook.php`:
 ```php
 // Set the lower and upper limit of valid Telegram IPs.
 // https://core.telegram.org/bots/webhooks#the-short-version
-$telegram_ip_lower = '149.154.167.197';
-$telegram_ip_upper = '149.154.167.233';
+$ranges = [
+    ['149.154.160.0', '149.154.175.255'],
+    ['91.108.4.0', '91.108.7.255']
+];
 
-// Make sure the IP is valid.
-$lower_dec = (float) sprintf("%u", ip2long($telegram_ip_lower));
-$upper_dec = (float) sprintf("%u", ip2long($telegram_ip_upper));
-$ip_dec    = (float) sprintf("%u", ip2long($_SERVER['REMOTE_ADDR']));
-if ($ip_dec < $lower_dec || $ip_dec > $upper_dec) {
-    die("Hmm, I don't trust you...");
+$ip_dec = (float) sprintf("%u", ip2long($_SERVER['REMOTE_ADDR']));
+
+foreach($ranges as $range) {
+    // Make sure the IP is valid.
+    $lower_dec = (float) sprintf("%u", ip2long($range[0]));
+    $upper_dec = (float) sprintf("%u", ip2long($range[1]));
+    if ($ip_dec < $lower_dec || $ip_dec > $upper_dec) {
+        die("Hmm, I don't trust you...");
+    }
 }
 ```
 
 ### Server-side using Apache
-note: This is actually the range `149.154.167.192-149.154.167.255`, but it's easier to write than listing each IP.
+note: This is actually the range `149.154.160.0 - 149.154.175.255` and `91.108.4.0 - 91.108.7.255`, but it's easier to write than listing each IP.
 ```
 <Directory /mybot>
     Order Allow,Deny
-    Allow from 149.154.167.192/26
+    Allow from 149.154.160.0/20
+    Allow from 91.108.4.0/22
 </Directory>
 ```
 [read more](https://httpd.apache.org/docs/current/howto/access.html)
 
 ### Server-side using Nginx
-note: This is actually the range `149.154.167.192-149.154.167.255`, but it's easier to write than listing each IP.
+note: This is actually the range `149.154.160.0 - 149.154.175.255` and `91.108.4.0 - 91.108.7.255`, but it's easier to write than listing each IP.
 ```
 location /mybot {
-    allow 149.154.167.192/26;
+    allow 149.154.160.0/20;
+    allow 91.108.4.0/22;
     deny all;
 }
 ```
