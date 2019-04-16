@@ -10,7 +10,7 @@ We call this the API key, as it is used to identify your bot and allow access to
 **Keep this private!** Whoever has this key is able to command your bot!
 
 ## Hardening `set.php`, `unset.php` and `hook.php`
-If you followed the readme to set up your bot, you will have come across these 3 files that are available in the `examples` folder.
+If you followed the readme to set up your bot, you will have come across these 3 files that are available in the [`example-bot`](https://github.com/php-telegram-bot/example-bot) repository.
 These are the most important files, as they control the access to your bot.
 - `set.php` registers the link to your `hook.php`, so that Telegram knows where to send the updates.
 - `unset.php` unsets this link, allowing you to reset it to a different path if you like.
@@ -27,7 +27,7 @@ Here a few tips on keeping them safe:
 You can call the files whatever you like! As you don't need to access them that much at all, make it nice and complicated.
 
 ### Add a secret parameter to your files.
-⛔️ `https://mybot.net/hook.php?secret=does-nothing`
+⛔️ `https://mybot.net/hook.php`
 
 ✅ `https://mybot.net/hook.php?secret=AihezooSahc0aiquu3aigai2Phee2ien`
 
@@ -40,7 +40,7 @@ if (!isset($_GET['secret']) || $_GET['secret'] !== 'AihezooSahc0aiquu3aigai2Phee
 Remember to add this parameter to the `set.php` file where you set the webhook URL!
 
 ### Use Telegram Bot Manager
-You can also use the [Telegram Bot Manager](https://github.com/noplanman/php-telegram-bot-manager/) which does the heavy lifting for you and makes the whole bot setup a lot easier.
+You can also use the [Telegram Bot Manager](https://github.com/php-telegram-bot/telegram-bot-manager) which does the heavy lifting for you and makes the whole bot setup a lot easier.
 
 ## Limit access to Telegram API IPs
 Fortunately, Telegram lets us know [from which IPs](https://core.telegram.org/bots/webhooks#the-short-version) they are sending updates.
@@ -50,19 +50,19 @@ So we can simply restrict all access, allowing only those IPs.
 ### In your code using PHP
 At the top of your `hook.php`:
 ```php
-// Set the lower and upper limit of valid Telegram IPs.
+// Set the ranges of valid Telegram IPs.
 // https://core.telegram.org/bots/webhooks#the-short-version
-$ranges = [
-    ['149.154.160.0', '149.154.175.255'],
-    ['91.108.4.0', '91.108.7.255']
+$telegram_ip_ranges = [
+    ['lower' => '149.154.160.0', 'upper' => '149.154.175.255'], // literally 149.154.160.0/20
+    ['lower' => '91.108.4.0',    'upper' => '91.108.7.255'],    // literally 91.108.4.0/22
 ];
 
 $ip_dec = (float) sprintf("%u", ip2long($_SERVER['REMOTE_ADDR']));
 
-foreach($ranges as $range) {
+foreach($telegram_ip_ranges as $telegram_ip_range) {
     // Make sure the IP is valid.
-    $lower_dec = (float) sprintf("%u", ip2long($range[0]));
-    $upper_dec = (float) sprintf("%u", ip2long($range[1]));
+    $lower_dec = (float) sprintf("%u", ip2long($telegram_ip_range['lower']));
+    $upper_dec = (float) sprintf("%u", ip2long($telegram_ip_range['upper']));
     if ($ip_dec < $lower_dec || $ip_dec > $upper_dec) {
         die("Hmm, I don't trust you...");
     }
@@ -70,7 +70,6 @@ foreach($ranges as $range) {
 ```
 
 ### Server-side using Apache
-note: This is actually the range `149.154.160.0 - 149.154.175.255` and `91.108.4.0 - 91.108.7.255`, but it's easier to write than listing each IP.
 ```
 <Directory /mybot>
     Order Allow,Deny
@@ -81,7 +80,6 @@ note: This is actually the range `149.154.160.0 - 149.154.175.255` and `91.108.4
 [read more](https://httpd.apache.org/docs/current/howto/access.html)
 
 ### Server-side using Nginx
-note: This is actually the range `149.154.160.0 - 149.154.175.255` and `91.108.4.0 - 91.108.7.255`, but it's easier to write than listing each IP.
 ```
 location /mybot {
     allow 149.154.160.0/20;
