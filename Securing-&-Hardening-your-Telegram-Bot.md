@@ -64,7 +64,7 @@ foreach ($telegram_ip_ranges as $telegram_ip_range) if (!$ok) {
     // Make sure the IP is valid.
     $lower_dec = (float) sprintf("%u", ip2long($telegram_ip_range['lower']));
     $upper_dec = (float) sprintf("%u", ip2long($telegram_ip_range['upper']));
-    if ($ip_dec >= $lower_dec & $ip_dec <= $upper_dec) $ok=true;
+    if ($ip_dec >= $lower_dec and $ip_dec <= $upper_dec) $ok=true;
 }
 if (!$ok) die("Hmm, I don't trust you...");
 ```
