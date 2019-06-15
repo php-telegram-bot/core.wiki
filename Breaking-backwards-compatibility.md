@@ -5,7 +5,7 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
-### Start command is now a UserCommand
+### `StartCommand` is now a `UserCommand`
 
 The `/start` command is now a `UserCommand`, not a `SystemCommand` any more.
 
@@ -39,7 +39,7 @@ $message->getEntities(); // []
 
 ## [0.55.0]
 
-### Move Animation out of Games namespace
+### Move `Animation` out of `Games` namespace
 
 The `Animation` entity has moved directly into the `Entities` namespace.
 
@@ -81,7 +81,7 @@ $message->getCommand(); // returns null
 
 ## [0.48.0]
 
-### Correct printError
+### Correct `printError`
 
 `ServerResponse->printError` method now prints by default and returns by setting `$return` parameter, similar to `print_r` function.
 
@@ -106,7 +106,7 @@ If you have any admin command(s) that should be accessible in a public chat, you
 
 ## [0.46.0]
 
-### Request class refactor
+### `Request` class refactor
 
 Some `Request::` methods that allow sending of files have been changed. As such, these methods no longer take an extra parameter that specifies the path to the file, but instead expect it to be part of the passed `$data` parameter.
 
@@ -154,6 +154,7 @@ Request::setWebhook($data);
 ## [0.45.0]
 
 ### Remove deprecated methods
+
 **Before**:
 ```php
 Telegram::getBotName();
@@ -169,9 +170,10 @@ Telegram::deleteWebhook();
 ```
 
 ### Chats params array
+
 `Request::sendToActiveChats` and `DB::selectChats` now accept parameters as an options array and allow selecting of channels.
 
-**Before**: Parameters to limit selection were all passed individually.
+*Before*: Parameters to limit selection were all passed individually.
 ```php
 $results = DB::selectChats(
     true, // Select groups
@@ -192,7 +194,7 @@ $results = Request::sendToActiveChats(
 );
 ```
 
-**Now**: Parameters to limit selection now gets passed as an associative array.
+*Now*: Parameters to limit selection now gets passed as an associative array.
 ```php
 $results = DB::selectChats([
     'groups'      => true,
@@ -218,7 +220,9 @@ $results = Request::sendToActiveChats(
 ```
 
 ### Up-/Download directories
+
 The upload and download directories are not set any more by default and must be set manually in the hook file.
+
 ```php
 $telegram->setUploadPath('/path/to/uploads');
 $telegram->setDownloadPath('/path/to/downloads');
@@ -227,14 +231,16 @@ $telegram->setDownloadPath('/path/to/downloads');
 ## [0.44.0]
 
 ### [`$update->getUpdateContent()`](https://github.com/php-telegram-bot/core/blob/0.44.0/src/Entities/Update.php#L78)
-**Before**: Returned an array containing the update content.
+
+*Before*: Returned an array containing the update content.
 ```php
 $m   = $update->getUpdateContent();
 $mid = $m['message']['message_id'];
 $cid = $m['message']['chat']['id'];
 $uid = $m['from']['id'];
 ```
-**Now**: Correctly returns the Entity of the update content.
+
+*Now*: Correctly returns the Entity of the update content.
 ```php
 $m   = $update->getUpdateContent();
 $mid = $m->getMessage()->getMessageId();
