@@ -5,6 +5,22 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+### Start command is now a UserCommand
+
+The `/start` command is now a `UserCommand`, not a `SystemCommand` any more.
+
+(Both still work, but start using the `UserCommand`!)
+
+*Before:*
+```php
+class StartCommand extends SystemCommand
+```
+
+*Now:*
+```php
+class StartCommand extends UserCommand
+```
+
 ### Return value of empty Entity properties
 
 Entity properties that contain empty arrays now return an empty array instead of `null`.
@@ -15,7 +31,7 @@ Entity properties that contain empty arrays now return an empty array instead of
 $message->getEntities(); // null
 ```
 
-*After:*
+*Now:*
 ```php
 // With no entities in the message.
 $message->getEntities(); // []
