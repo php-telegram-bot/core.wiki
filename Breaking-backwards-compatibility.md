@@ -15,7 +15,7 @@ Entity properties that contain empty arrays now return an empty array instead of
 $message->getEntities(); // null
 ```
 
-*Before:*
+*After:*
 ```php
 // With no entities in the message.
 $message->getEntities(); // []
