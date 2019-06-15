@@ -5,6 +5,22 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+### Return value of empty Entity properties
+
+Entity properties that contain empty arrays now return an empty array instead of `null`.
+
+*Before:*
+```php
+// With no entities in the message.
+$message->getEntities(); // null
+```
+
+*Before:*
+```php
+// With no entities in the message.
+$message->getEntities(); // []
+```
+
 ## [0.55.0]
 
 ### Move Animation out of Games namespace
