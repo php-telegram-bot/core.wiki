@@ -5,6 +5,8 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+## [0.58.0]
+
 ### `StartCommand` is now a `UserCommand`
 
 The `/start` command is now a `UserCommand`, not a `SystemCommand` any more.
@@ -249,6 +251,7 @@ $uid = $m->getFrom()->getId();
 ```
 
 [Unreleased]: https://github.com/php-telegram-bot/core/blob/develop/CHANGELOG.md#unreleased
+[0.58.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0580---2019-06-26
 [0.55.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0550---2018-12-20
 [0.54.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0540---2018-07-21
 [0.50.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0500---2017-10-17
