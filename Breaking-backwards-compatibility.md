@@ -5,6 +5,48 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+## [0.61.0]
+
+### Remove Monolog from core
+
+To make the core library adhere to [PSR-3] for logging, Monolog has been removed and must now be added manually if desired. *(Or any other [PSR-3 provider])*
+
+*Before:*
+
+```php
+use Longman\TelegramBot\TelegramLog;
+...
+TelegramLog::initDebugLog('/path/to/debug_log_file');
+TelegramLog::initErrorLog('/path/to/error_log_file');
+TelegramLog::initUpdateLog('/path/to/updates_log_file');
+...
+```
+
+*Now:*
+
+Install Monolog with Composer: `composer require monolog/monolog`
+
+Replace the old logger initialisation with the following:
+```php
+use Longman\TelegramBot\TelegramLog;
+use Monolog\Formatter\LineFormatter;
+use Monolog\Handler\StreamHandler;
+use Monolog\Logger;
+...
+TelegramLog::initialize(
+    // Main logger that handles all 'debug' and 'error' logs.
+    new Logger('telegram_bot', [
+        (new StreamHandler('/path/to/debug_log_file', Logger::DEBUG))->setFormatter(new LineFormatter(null, null, true)),
+        (new StreamHandler('/path/to/error_log_file', Logger::ERROR))->setFormatter(new LineFormatter(null, null, true)),
+    ]),
+    // Updates logger for raw updates.
+    new Logger('telegram_bot_updates', [
+        (new StreamHandler('path/to/updates_log_file', Logger::INFO))->setFormatter(new LineFormatter('%message%' . PHP_EOL)),
+    ])
+);
+...
+```
+
 ## [0.58.0]
 
 ### `StartCommand` is now a `UserCommand`
@@ -251,6 +293,7 @@ $uid = $m->getFrom()->getId();
 ```
 
 [Unreleased]: https://github.com/php-telegram-bot/core/blob/develop/CHANGELOG.md#unreleased
+[0.61.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0610---2019-10-31
 [0.58.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0580---2019-06-26
 [0.55.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0550---2018-12-20
 [0.54.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0540---2018-07-21
@@ -261,3 +304,6 @@ $uid = $m->getFrom()->getId();
 [0.45.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0450---2017-06-25
 [0.44.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0440---2017-04-25
 [#580]: https://github.com/php-telegram-bot/core/pull/580
+
+[PSR-3]: https://www.php-fig.org/psr/psr-3
+[PSR-3 provider]: https://packagist.org/providers/psr/log-implementation
