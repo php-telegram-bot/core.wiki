@@ -5,6 +5,25 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+### Static method `Entity::escapeMarkdown`
+
+Make the `Entity::escapeMarkdown` method `static`, to not require an explicit `Entity` object.
+
+*Before:*
+
+```php
+// Any object of type `Entity`.
+$message = $this->getMessage();
+$escaped_markdown = $message->escapeMarkdown('*This* is _not_ bold');
+```
+
+*Now:*
+
+```php
+use Longman\TelegramBot\Entities\Entity;
+$escaped_markdown = Entity::escapeMarkdown('*This* is _not_ bold');
+```
+
 ## [0.61.0]
 
 ### Remove Monolog from core
