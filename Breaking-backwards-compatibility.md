@@ -5,6 +5,8 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+## [0.63.0]
+
 ### Static method `Entity::escapeMarkdown`
 
 Make the `Entity::escapeMarkdown` method `static`, to not require an explicit `Entity` object.
@@ -312,6 +314,7 @@ $uid = $m->getFrom()->getId();
 ```
 
 [Unreleased]: https://github.com/php-telegram-bot/core/blob/develop/CHANGELOG.md#unreleased
+[0.63.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0630---2020-06-17
 [0.61.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0610---2019-10-31
 [0.58.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0580---2019-06-26
 [0.55.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0550---2018-12-20
