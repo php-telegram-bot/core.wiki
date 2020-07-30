@@ -25,8 +25,19 @@ NOTE: This page assumes usage of Linux's **cron**.
 
 In commands made to be run by admin and a cron if you want the script to show output in the console (for `cron.log`) you should consider having something like this at the bottom of the command (assumes `$data['text']` hold the output):
 
+prior version 0.45.0:
 ```php
 if ($message->getFrom()->getUsername() != $this->getTelegram()->getBotName()) {
+	return Request::sendMessage($data);
+} else {
+	echo $data['text'] . PHP_EOL;
+	return Request::emptyResponse();
+}
+```
+
+0.45.0 and above:
+```php
+if ($message->getFrom()->getUsername() != $this->getTelegram()->getBotUsername()) {
 	return Request::sendMessage($data);
 } else {
 	echo $data['text'] . PHP_EOL;
