@@ -15,7 +15,7 @@ $commands_paths = [
     __DIR__ . '/Commands',
 ];
 // Add this line inside the try{}
-$telegram->addCommandsPaths($commands_paths);
+$telegram->addCommandsPath($commands_paths);
 ...
 
 // manager.php
