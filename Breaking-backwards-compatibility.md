@@ -5,6 +5,49 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+## [0.74.0]
+
+### ChatMember Subentities
+
+The `ChatMember` entity has been split up into individual subentities.
+
+*Before:*
+
+```php
+use Longman\TelegramBot\Entities\ChatMember;
+
+$chat_member = Request::getChatMember([
+    'chat_id' => $chat_id,
+    'user_id' => $user_id,
+])->getResult();
+
+$owner_or_admin = false;
+if ($chat_member instanceof ChatMember) {
+    $owner_or_admin = in_array($chat_member->getStatus(), ['creator', 'administrator'], true);
+}
+```
+
+*Now:*
+
+You could still use the old way, you'll need to update the `use` statement for the `ChatMember` entity though:
+```php
+use Longman\TelegramBot\Entities\ChatMember\ChatMember;
+```
+
+New way using the subentities:
+```php
+use Longman\TelegramBot\Entities\ChatMember\ChatMemberAdministrator;
+use Longman\TelegramBot\Entities\ChatMember\ChatMemberOwner;
+
+$chat_member = Request::getChatMember([
+    'chat_id' => $chat_id,
+    'user_id' => $user_id,
+])->getResult();
+
+$owner_or_admin = $chat_member instanceof ChatMemberOwner
+    || $chat_member instanceof ChatMemberAdministrator;
+```
+
 ## [0.70.0]
 
 ### Minimum PHP 7.3
@@ -324,6 +367,7 @@ $uid = $m->getFrom()->getId();
 ```
 
 [Unreleased]: https://github.com/php-telegram-bot/core/blob/develop/CHANGELOG.md#unreleased
+[0.74.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0740---2021-06-26
 [0.70.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0700---2020-12-21
 [0.63.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0630---2020-06-17
 [0.61.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0610---2019-10-31
