@@ -87,8 +87,9 @@ Please note that some setup required inside `log_exception()` function. Feel fre
   function check_for_fatal()
   {
     $error = error_get_last();
-    if ( $error["type"] == E_ERROR )
-      log_error( $error["type"], $error["message"], $error["file"], $error["line"] );
+    if (isset($error))
+      if ( $error["type"] == E_ERROR )
+        log_error( $error["type"], $error["message"], $error["file"], $error["line"] );
   }
   
   register_shutdown_function( "check_for_fatal" );
