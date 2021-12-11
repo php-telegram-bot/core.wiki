@@ -5,6 +5,11 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+### Removed deprecated ChatActions
+The `ChatAction::RECORD_AUDIO` and `ChatAction::UPLOAD_AUDIO` constants were deprecated a while now and got removed with this update.
+
+Please use `ChatAction::RECORD_VOICE` and `ChatAction::UPLOAD_VOICE` instead.
+
 ## [0.74.0]
 
 ### ChatMember Subentities
