@@ -5,6 +5,8 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+## [0.75.0]
+
 ### Removed deprecated ChatActions
 The `ChatAction::RECORD_AUDIO` and `ChatAction::UPLOAD_AUDIO` constants were deprecated a while now and got removed with this update.
 
@@ -372,6 +374,7 @@ $uid = $m->getFrom()->getId();
 ```
 
 [Unreleased]: https://github.com/php-telegram-bot/core/blob/develop/CHANGELOG.md#unreleased
+[0.75.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0750---2021-12-29
 [0.74.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0740---2021-06-26
 [0.70.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0700---2020-12-21
 [0.63.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0630---2020-06-17
