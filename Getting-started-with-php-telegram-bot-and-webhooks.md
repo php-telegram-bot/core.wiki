@@ -42,7 +42,7 @@ $telegram->enableMySql($mysql_credentials);
 //Then call handle and catch the errors and etc..
 ```
 
-Now in your project directory navigate to vendor/longman/telegram-bot/src/commands/systemcommands, and copy StartCommand.php to your own commands directory.
+Now in your project directory, copy `vendor/longman/telegram-bot/src/Commands/UserCommands/StartCommand.php` to your own commands directory.
 Now if a user sends /start to your bot, library calls execute() method in your own StartCommand, lets fill it with some useful data.
 
 Open this url in your browser: https://github.com/php-telegram-bot/example-bot/tree/master/Commands,
