@@ -17,7 +17,7 @@ First download the repository with composer.
 
 In repository home page there is two code samples, one for set webhook url, and one for handling received updates from telegram. Create two files in your project root directory named `setwebhook.php` and `handleUpdates.php`, and insert that sample codes to this files.
 
-Next open `handleUpdates.php` file and edit the codes like this:
+Next open `handleUpdates.php` file and edit the code like this:
 ```php
 $telegram = new Longman\TelegramBot\Telegram($bot_api_key, $bot_username);
 
