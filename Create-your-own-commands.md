@@ -115,7 +115,7 @@ class TestCommand extends UserCommand
     protected $usage = '/test';                    // Usage of your command
     protected $version = '1.0.0';                  // Version of your command
 
-    public function execute()
+    public function execute(): \Longman\TelegramBot\Entities\ServerResponse
     {
         $message = $this->getMessage();            // Get Message object
 
