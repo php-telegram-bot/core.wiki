@@ -77,7 +77,7 @@ Every command must have a method called `execute`, which gets executed when your
 
 `execute` method:
 ```php
-    public function execute()
+    public function execute(): \Longman\TelegramBot\Entities\ServerResponse
     {
         $message = $this->getMessage();            // Get Message object
 
