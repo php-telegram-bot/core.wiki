@@ -5,6 +5,18 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+## [0.80.0]
+
+### Commands with Underscores
+Uppercase letters in command files and classes get separated by underscores when calling the command.
+Be aware of this change if you have any classes with multiple uppercase letters.
+
+*Before:*
+`FooBarCommand` handles the `/foobar` command.
+
+*After:*
+`FooBarCommand` handles the `/foo_bar` command.
+
 ## [0.75.0]
 
 ### Removed deprecated ChatActions
@@ -374,6 +386,7 @@ $uid = $m->getFrom()->getId();
 ```
 
 [Unreleased]: https://github.com/php-telegram-bot/core/blob/develop/CHANGELOG.md#unreleased
+[0.80.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0800---2022-11-09
 [0.75.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0750---2021-12-29
 [0.74.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0740---2021-06-26
 [0.70.0]: https://github.com/php-telegram-bot/core/blob/master/CHANGELOG.md#0700---2020-12-21
