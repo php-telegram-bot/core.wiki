@@ -5,6 +5,17 @@ Here is a list of BC breaking changes in each version.
 
 ## [Unreleased]
 
+### Minimum PHP 8.1
+
+The minimum PHP requirement is now 8.1, make sure your code is updated accordingly.
+
+### "user" to "users"
+
+- Renamed the class `KeyboardButtonRequestUser` to `KeyboardButtonRequestUsers`.
+- Renamed the field `request_user` to `request_users` in `KeyboardButton`.
+- Renamed DB field `message.user_shared` to `message.users_shared`.
+
+
 ## [0.80.0]
 
 ### Commands with Underscores
